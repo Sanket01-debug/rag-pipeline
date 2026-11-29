@@ -14,7 +14,8 @@ const results = await client.query("items", {
         model: "sentence-transformers/all-MiniLM-L6-v2",
     },
     with_payload: true,
-    limit: 5,
+    limit: 3,
+    score_threshold: 0.5,
 });
 
 for (const result of results.points) {
