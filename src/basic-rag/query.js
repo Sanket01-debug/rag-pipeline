@@ -3,7 +3,7 @@ import {createEmbeddings} from "./createEmbeddings.js";
 import { generateResponse } from "./generateResponse.js";
 import { retrieveChunks } from "./retrieveChunks.js";
 
-const query = "When and where was Sam Altman was Born?";
+const query = "Who is Sundar Pichai?";
 
 const [embedding] = await createEmbeddings([query]);
 
