@@ -14,11 +14,11 @@ if(!exists){
   }); 
 }
 
-export async function storeEmbeddings(filepath, chunks, embeddings){
+export async function storeEmbeddings(filePath, chunks, embeddings){
     const points = chunks.map((chunk, index) => ({
         id: index+1,
         vector: embeddings[index],
-        payload: {text: chunk, filepath: filepath, paragraphIndex: index+1},
+        payload: {text: chunk, filePath: filePath, paragraphIndex: index+1},
     }));
 
     await qdrant.upsert("people", {points});
