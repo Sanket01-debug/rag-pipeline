@@ -1,17 +1,18 @@
-import { buildContext } from "./buildContext.js";
-import {createEmbeddings} from "./createEmbeddings.js";
-import { generateResponse } from "./generateResponse.js";
+import { createEmbeddings } from "./createEmbeddings.js";
 import { retrieveChunks } from "./retrieveChunks.js";
+import { buildContext } from "./buildContext.js";
+import { generateResponse } from "./generateResponse.js";
+import { retrieveBM25 } from "./retrieveBM25.js";
+import { rrf } from "./rrf.js";
 
 const query = "Who is Sundar Pichai?";
 
-const [embedding] = await createEmbeddings([query]);
+const [bm25Chunks, vectorChunks] = await Promise.all([
+  retrieveBM25(query),
+  createEmbeddings([query]).then(([embedding]) => retrieveChunks(embedding)),
+]);
 
-const relevantChunks = await retrieveChunks(embedding); // Dense Retrieval (Vector Similarity Search)
-
-// Keyword Search - retrieveBM25.js
-
-// RRF
+const relevantChunks = rrf([vectorChunks, bm25Chunks], 3);
 
 const context = buildContext(relevantChunks);
 
